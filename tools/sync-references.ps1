@@ -5,6 +5,7 @@
 .DESCRIPTION
     - references/openrig-tonex-one : firmware del pedal y app (protocolo y catálogo).
     - references/tonex-rig         : otro controlador OpenRig, como referencia.
+    - references/buzzy             : fork base del firmware de la placa.
 
     El script verifica si existen los repositorios. Si no existen, los clona.
     Si existen, verifica si hay actualizaciones disponibles respecto a la etiqueta
@@ -50,7 +51,8 @@ function Test-IsRepo {
 
 $references = @(
     @{ Name = 'references/openrig-tonex-one'; Url = 'https://github.com/askitcommv-bit/openrig-tonex-one.git'; Branch = 'main'; Pin = $true },
-    @{ Name = 'references/tonex-rig';         Url = 'https://github.com/highway11/tonex-rig.git';                  Branch = 'main'; Pin = $false }
+    @{ Name = 'references/tonex-rig';         Url = 'https://github.com/highway11/tonex-rig.git';                  Branch = 'main'; Pin = $false },
+    @{ Name = 'references/buzzy';              Url = 'https://github.com/buzzyc/TonexOneController-OpenRig.git'; Branch = 'main'; Pin = $false }
 )
 
 foreach ($reference in $references) {
