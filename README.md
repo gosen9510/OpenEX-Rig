@@ -1,16 +1,16 @@
-# OpenEX | RIG — Waveshare ESP32-S3 4.3B Board
+# OpenEX | RIG â€” Waveshare ESP32-S3 4.3B Board
 
 Touch controller for the **IK ToneX One with OpenRig firmware**. The board acts as a device controller through the touchscreen and Bluetooth MIDI controllers: it edits the pedal over USB using editor SysEx and, at the same time, communicates with a Bluetooth MIDI controller (an M-VAVE Chocolate, for example) using its own map.
 
 ```
-M-VAVE Chocolate (BLE-MIDI) → board (own map, NVS) → SysEx over USB → ToneX
+M-VAVE Chocolate (BLE-MIDI) â†’ board (own map, NVS) â†’ SysEx over USB â†’ ToneX
 ```
 
 The board **does not forward raw MIDI**: it translates each message into an action and sends it as SysEx. The pedal's `0x36` table is for a controller plugged into it, not for Bluetooth.
 
 | What | Details |
 |---|---|
-| Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800×480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
+| Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800Ã—480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
 | Pedal | ToneX One with OpenRig firmware 1.3.83, which exposes editor SysEx and MIDI over USB |
 | Base | Fork of [`buzzyc/TonexOneController-OpenRig`](https://github.com/buzzyc/TonexOneController-OpenRig), which builds on [`Builty/TonexOneController`](https://github.com/Builty/TonexOneController) |
 | Status | [docs/00-status.md](docs/00-status.md) |
@@ -21,7 +21,7 @@ The board **does not forward raw MIDI**: it translates each message into an acti
 |---|---|
 | Editor session over USB (`HELLO` role 1, `PING`) | Done |
 | Presets: view, rename, save, copy, clear and swap two slots; unsaved in red | Done |
-| Blocks: type (family → model), 4 parameters, on/off, order, lanes and split | Done |
+| Blocks: type (family â†’ model), 4 parameters, on/off, order, lanes and split | Done |
 | Extended settings per block: EQ with faders, draggable nodes and real curve; 4-Tap with timeline; Dynamic EQ; cuts; NAM calibration; tone | Done |
 | Tuner, 3-loop looper and tempo (BPM manual, tap, division per block) | Done |
 | Undo / redo (6 snapshots), A/B compare and draft that survives reboot | Done |
@@ -38,7 +38,7 @@ The board **does not forward raw MIDI**: it translates each message into an acti
 
 ## Test status
 
-- `tools\check.ps1` green (last verified): board firmware build, three host tests—protocol, session, press—and compatibility check against OpenRig tag v1.5.20, pedal firmware 1.3.83.
+- `tools\check.ps1` green (last verified): board firmware build, three host testsâ€”protocol, session, pressâ€”and compatibility check against OpenRig tag v1.5.20, pedal firmware 1.3.83.
 - **New features not tested on the board.** The path with the pedal and Bluetooth controller only shows with hardware. Pending board items are in [docs/00-status.md](docs/00-status.md).
 
 ## Structure
@@ -48,18 +48,15 @@ The board **does not forward raw MIDI**: it translates each message into an acti
 | `docs/` | Architecture, protocol, function matrix, inventory of pending work, limits, roadmap and decisions | this repository |
 | `tools/` | Maintenance scripts: build, tests, catalog and compatibility check | this repository |
 | `firmware/` | Board controller code: fork snapshot adapted for OpenRig path | this repository |
-| `references/` | Read-only: OpenRig (pedal firmware and app) and `tonex-rig` (another implementation) | not versionaged |
-| `rig/` | Another clone of `tonex-rig`, duplicate of the one in `references/` | not versionaged |
-| `builds/` | Third-party binaries already downloaded (esptool and test `.bin`) | not versionaged |
 
-The board firmware code is **in** this repository under `firmware/`. `references/` and `rig/` are read-only upstream clones and are not versionaged (see `.gitignore`). To clone everything fresh: `powershell -ExecutionPolicy Bypass -File tools\sync-references.ps1`.
+The board firmware code is **in** this repository under `firmware/`. The `.gitignore` excludes third-party clones (`references/`, `rig/`) and downloaded binaries (`builds/`); they are not versionaged.
 
 ## Build and flash
 
 Requirements: [ESP-IDF v6.0.2](https://docs.espressif.com/projects/esp-idf/en/v6.0.2/esp32s3/get-started/index.html), Python 3 and Git. On Windows, a short build folder is recommended, because long paths break the command line.
 
 ```powershell
-# incremental build (≈35 s). Binary goes to C:\t\p43\TonexController.bin
+# incremental build (â‰ˆ35 s). Binary goes to C:\t\p43\TonexController.bin
 tools\build-fork-fast.bat
 
 # build + three host tests + compatibility, one command
@@ -90,13 +87,17 @@ python -m esptool --chip esp32s3 --port COM3 -b 460800 --before default-reset --
 
 `pirate43B` is the config that enables the OpenRig path. Details are in [docs/01-architecture.md](docs/01-architecture.md).
 
+## Development
+
+`tools\\sync-references.ps1` downloads read-only clones of OpenRig and Tonex-Rig into `references/` and `rig/` for protocol comparison and development. These clones are excluded by `.gitignore` and are not part of this repository.
+
 ## Credits
 
 This project would not exist without the work of others:
 
 | Who | What | License |
 |---|---|---|
-| [askit.fun](https://askit.fun) — [`askitcommv-bit/openrig-tonex-one`](https://github.com/askitcommv-bit/openrig-tonex-one) | **OpenRig**: pedal firmware and app. Source of the SysEx protocol, effects catalog, studio presets and MIDI model (Bluetooth maps live in the app) | MIT |
+| [askit.fun](https://askit.fun) â€” [`askitcommv-bit/openrig-tonex-one`](https://github.com/askitcommv-bit/openrig-tonex-one) | **OpenRig**: pedal firmware and app. Source of the SysEx protocol, effects catalog, studio presets and MIDI model (Bluetooth maps live in the app) | MIT |
 | [Builty](https://github.com/Builty/TonexOneController) (Greg Smith) | **TonexOneController** original: base of the controller, Bluetooth and MIDI | Apache-2.0 |
 | [buzzyc](https://github.com/buzzyc/TonexOneController-OpenRig) | Fork with the OpenRig path, from which `firmware/` starts | Apache-2.0 |
 | [highway11](https://github.com/highway11/tonex-rig) | `tonex-rig`, another reference implementation; read-only | MIT |
@@ -146,4 +147,11 @@ For any AI or person starting: [AGENTS.md](AGENTS.md) (and `.cursorrules`, which
 - Changes and versions: [CHANGELOG.md](CHANGELOG.md)
 - Legal: [docs/legal/UPSTREAM_ATTRIBUTION.md](docs/legal/UPSTREAM_ATTRIBUTION.md), [docs/legal/THIRD_PARTY_LICENSES.md](docs/legal/THIRD_PARTY_LICENSES.md), [docs/legal/LICENSE_COMPLIANCE.md](docs/legal/LICENSE_COMPLIANCE.md)
 - Attribution: [NOTICE](NOTICE)
+
+
+
+
+
+
+
 
