@@ -28,17 +28,17 @@ Builty files touched: `display.c` (+19), `footswitches.c` (+131), `midi_helper.c
 
 Bottom navigation with four buttons. Values are shown as 0–100 % (the pedal uses 0–127).
 
-## Estado y tráfico
+## State and Traffic
 
-`OpenRigProtocolState` guarda: la respuesta de `HELLO` (versión de protocolo, firmware, slots y features), 16 presets (flags y nombre), 14 bloques con sus 4 parámetros y el orden de cadena, los parámetros 14–43 con su validez, y el tuner.
+`OpenRigProtocolState` holds: the `HELLO` response (protocol version, firmware, slots and features), 16 presets (flags and name), 14 blocks with their 4 parameters and chain order, parameters 14–43 with validity, and the tuner.
 
-Reglas de tráfico (de `firmware/OpenRigPOC.md`):
+Traffic rules (from `firmware/OpenRigPOC.md`):
 
-- `HELLO` con rol 0 cada segundo hasta recibir `HELLO_REPLY`.
-- `PRESETS_GET` una vez tras conectar; `BLOCKS_GET` y `PARAMS_GET` solo al abrir su vista.
-- Cada cambio de preset, bloque o parámetro genera un único mensaje. Los deslizadores se agrupan y se limitan a uno cada 10 ms por control, enviando siempre el valor final.
-- El tuner usa `SET_PARAM 30` y `SUBSCRIBE`; el keep-alive (cada 1,5 s) solo se envía mientras el tuner está abierto.
-- No hay polling: el pedal empuja los cambios que se hacen en él.
+- `HELLO` with role 0 every second until `HELLO_REPLY` is received.
+- `PRESETS_GET` once after connecting; `BLOCKS_GET` and `PARAMS_GET` only when opening their view.
+- Each preset, block, or parameter change generates a single message. Sliders are grouped and rate-limited to one per 10 ms per control, always sending the final value.
+- The tuner uses `SET_PARAM 30` and `SUBSCRIBE`; keep-alive (every 1.5 s) is only sent while the tuner is open.
+- No polling: the pedal pushes changes made to it.
 
 ## Hardware and Firmware Baseline
 
@@ -46,10 +46,10 @@ This project is built upon the **PirateMIDI 4.3B** hardware profile (Waveshare E
 
 Because the NVS (Non-Volatile Storage) and application offsets are tied to this specific partition map, it is **critical to flash the provided `partition-table.bin` and `bootloader.bin` during the first installation**. Using a generic ESP32-S3 partition table will lead to memory misalignment, NVS corruption, and bootloops. The partition table is not part of the application binary; it must be flashed separately.
 
-## Configuración de compilación
+## Build Configuration
 
-La única configuración es `sdkconfig.defaults` más `sdkconfig.pirate43B`: plataforma `WAVESHARE_43B`, pantalla completa, táctil, sin footswitches por GPIO, 16 MB de flash y PSRAM octal. Activa la ruta OpenRig y el MIDI TRS (UART1, TX GPIO 44, RX GPIO 43, 31250 baudios).
+The only configuration is `sdkconfig.defaults` plus `sdkconfig.pirate43B`: `WAVESHARE_43B` platform, full screen, touchscreen, no GPIO footswitches, 16 MB flash and octal PSRAM. Activates the OpenRig path and TRS MIDI (UART1, TX GPIO 44, RX GPIO 43, 31250 baud).
 
-## Pruebas
+## Tests
 
-`tests/openrig_protocol_test.c` (239 líneas) y `tests/openrig_session_test.c` (368) prueban el parser y la sesión en C puro, sin hardware. `openrig_ui.c` y `openrig_usb.c` no tienen pruebas.
+`tests/openrig_protocol_test.c` (239 lines) and `tests/openrig_session_test.c` (368 lines) test the parser and session in pure C, without hardware. `openrig_ui.c` and `openrig_usb.c` have no tests.
