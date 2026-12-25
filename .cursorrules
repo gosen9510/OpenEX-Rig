@@ -1,0 +1,11 @@
+# Reglas para Cursor / Copilot — OpenRig Controller
+
+Las instrucciones completas están en `AGENTS.md` (léelo antes de tocar código).
+
+- Proyecto: controlador táctil (Waveshare ESP32-S3 4.3B) para el IK ToneX One con firmware OpenRig. La placa hace de teléfono: SysEx de editor por USB + controlador MIDI por Bluetooth con mapa propio.
+- Estado y pendientes: `docs/00-estado.md`. Mapa del código: `docs/00-mapa-codigo.md`. Protocolo: `docs/09-cheatsheet-protocolo.md`.
+- Build: `tools\build-fork-fast.bat` (esperar por proceso). Verificación: `tools\check.ps1`.
+- C con `-Werror`, LVGL 9, comentarios en español, UTF-8 sin BOM.
+- No tocar `midi_helper.h` (recompila 14 ficheros): lo propio de OpenRig va en `openrig_*.h`.
+- `references/` es solo lectura. El pedal corre el fw 1.3.83; el fuente de `references/` es el de v1.5.20: comprueba los offsets antes de fiarte.
+- Nada inventado: cada comando sale del firmware del pedal o de la app. Antes de dar algo por hecho, build y `tools\check.ps1` en verde, y di qué has probado y qué no.

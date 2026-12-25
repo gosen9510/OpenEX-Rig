@@ -1,0 +1,149 @@
+# OpenEX | RIG — Waveshare ESP32-S3 4.3B Board
+
+Touch controller for the **IK ToneX One with OpenRig firmware**. The board acts as a device controller through the touchscreen and Bluetooth MIDI controllers: it edits the pedal over USB using editor SysEx and, at the same time, communicates with a Bluetooth MIDI controller (an M-VAVE Chocolate, for example) using its own map.
+
+```
+M-VAVE Chocolate (BLE-MIDI) → board (own map, NVS) → SysEx over USB → ToneX
+```
+
+The board **does not forward raw MIDI**: it translates each message into an action and sends it as SysEx. The pedal's `0x36` table is for a controller plugged into it, not for Bluetooth.
+
+| What | Details |
+|---|---|
+| Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800×480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
+| Pedal | ToneX One with OpenRig firmware 1.3.83, which exposes editor SysEx and MIDI over USB |
+| Base | Fork of [`buzzyc/TonexOneController-OpenRig`](https://github.com/buzzyc/TonexOneController-OpenRig), which builds on [`Builty/TonexOneController`](https://github.com/Builty/TonexOneController) |
+| Status | [docs/00-status.md](docs/00-status.md) |
+
+## What it does today
+
+| Area | Status |
+|---|---|
+| Editor session over USB (`HELLO` role 1, `PING`) | Done |
+| Presets: view, rename, save, copy, clear and swap two slots; unsaved in red | Done |
+| Blocks: type (family → model), 4 parameters, on/off, order, lanes and split | Done |
+| Extended settings per block: EQ with faders, draggable nodes and real curve; 4-Tap with timeline; Dynamic EQ; cuts; NAM calibration; tone | Done |
+| Tuner, 3-loop looper and tempo (BPM manual, tap, division per block) | Done |
+| Undo / redo (6 snapshots), A/B compare and draft that survives reboot | Done |
+| Studio presets per block (105 from the app) and own favorites in NVS | Done |
+| Meters (peak per block, compressor, loops, limiter, Dynamic EQ) and spectrum of the edited block | Done |
+| Pedal telemetry (CPU, temperature, chip UID) and reboot/panic diagnostics | Done |
+| Pedal MIDI map (`0x36`/`0x76`), with quick setups | Done |
+| Board's own map (the 26 actions from the pedal's table and A/B), learn by touching a control, tap / hold and "by value" | Done |
+| Bluetooth: scan, connect, disconnect and forget | Done |
+| Features activate based on the firmware the pedal announces | Done |
+| Upload NAM/IR, export and import presets, flash backup, firmware install | Pending: storage missing on board |
+| LEDs and preset name on Bluetooth controller | Pending |
+| 150 presets and v1.6 channel | Pending: needs pedal firmware 1.4.x |
+
+## Test status
+
+- `tools\check.ps1` green (last verified): board firmware build, three host tests—protocol, session, press—and compatibility check against OpenRig tag v1.5.20, pedal firmware 1.3.83.
+- **New features not tested on the board.** The path with the pedal and Bluetooth controller only shows with hardware. Pending board items are in [docs/00-status.md](docs/00-status.md).
+
+## Structure
+
+| Folder | Content | Git |
+|---|---|---|
+| `docs/` | Architecture, protocol, function matrix, inventory of pending work, limits, roadmap and decisions | this repository |
+| `tools/` | Maintenance scripts: build, tests, catalog and compatibility check | this repository |
+| `firmware/` | Board controller code: snapshot of the fork | not versionaged; board work ready for porting to `openrig-local` branch |
+| `references/` | Read-only: OpenRig (pedal firmware and app) and `tonex-rig` (another implementation) | not versionaged |
+| `rig/` | Another clone of `tonex-rig`, duplicate of the one in `references/` | not versionaged |
+| `builds/` | Third-party binaries already downloaded (esptool and test `.bin`) | not versionaged |
+
+The board firmware code is not in this repository. `firmware/` is a snapshot copy from the fork (`origin` = fork, `upstream` = Builty); the board's own work is ready to live in the `openrig-local` branch. To clone everything fresh: `powershell -ExecutionPolicy Bypass -File tools\sync-references.ps1`.
+
+## Build and flash
+
+Requirements: [ESP-IDF v6.0.2](https://docs.espressif.com/projects/esp-idf/en/v6.0.2/esp32s3/get-started/index.html), Python 3 and Git. On Windows, a short build folder is recommended, because long paths break the command line.
+
+```powershell
+# incremental build (≈35 s). Binary goes to C:\t\p43\TonexController.bin
+tools\build-fork-fast.bat
+
+# build + three host tests + compatibility, one command
+tools\check.ps1
+
+# host tests alone (no hardware needed)
+tools\check.ps1 -NoBuild
+```
+
+Full build, first time:
+
+```powershell
+cd firmware\source
+idf.py -B C:\t\p43 -DSDKCONFIG=C:\t\p43\sdkconfig "-DSDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.pirate43B" set-target esp32s3 build
+```
+
+Flash **app only** (normal; bootloader and partition table are already on the board), from `C:\t\p43`:
+
+```powershell
+python -m esptool --chip esp32s3 --port COM3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x10000 TonexController.bin
+```
+
+Flash **everything** (first time, or if partition table changes), from `C:\t\p43`:
+
+```powershell
+python -m esptool --chip esp32s3 --port COM3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 bootloader\bootloader.bin 0x8000 partition_table\partition-table.bin 0xd000 ota_data_initial.bin 0x10000 TonexController.bin
+```
+
+`pirate43B` is the config that enables the OpenRig path. Details are in [docs/01-architecture.md](docs/01-architecture.md).
+
+## Credits
+
+This project would not exist without the work of others:
+
+| Who | What | License |
+|---|---|---|
+| [askit.fun](https://askit.fun) — [`askitcommv-bit/openrig-tonex-one`](https://github.com/askitcommv-bit/openrig-tonex-one) | **OpenRig**: pedal firmware and app. Source of the SysEx protocol, effects catalog, studio presets and MIDI model (Bluetooth maps live in the app) | MIT |
+| [Builty](https://github.com/Builty/TonexOneController) (Greg Smith) | **TonexOneController** original: base of the controller, Bluetooth and MIDI | Apache-2.0 |
+| [buzzyc](https://github.com/buzzyc/TonexOneController-OpenRig) | Fork with the OpenRig path, from which `firmware/` starts | Apache-2.0 |
+| [highway11](https://github.com/highway11/tonex-rig) | `tonex-rig`, another reference implementation; read-only | MIT |
+| Espressif | ESP-IDF v6.0.2, Bluedroid and components | Apache-2.0 |
+| LVGL | The graphical interface, with Montserrat font | MIT (font: SIL OFL 1.1) |
+
+What is inherited from whom, and full license notices, are in [NOTICE](NOTICE) and [docs/legal/](docs/legal/LICENSE_COMPLIANCE.md).
+
+## Legal
+
+- **License.** The board's own work (documents, tools and additions to firmware) is published under the [Apache License 2.0](LICENSE). Code inherited from Builty and buzzyc stays Apache-2.0. Data taken from OpenRig (effects catalog and studio presets) stays MIT, with its notice in each file.
+- **Trademarks.** TONEX is a registered trademark of IK Multimedia Production Srl. Waveshare, M-VAVE and other names mentioned belong to their owners; here they are only named to describe what this works with.
+- **No affiliation.** This is a third-party project: not affiliated with or endorsed by IK Multimedia, Waveshare, OpenRig, Builty, buzzyc or M-VAVE.
+- **Pedal untouched.** This project does not modify or redistribute the pedal firmware. The board only talks to it over USB. Installing OpenRig on the pedal, or backing up its flash, is each person's responsibility and risk.
+- **No warranty.** Everything is provided "as is", without warranty of any kind. The author is not responsible for damage to the board or pedal, or loss of presets.
+- **Notice.** This is a license and attribution statement, not legal advice.
+
+## Safety
+
+- Power the board only with 9 V. Its USB-C port supplies current (VBUS) to the pedal: do not connect a second USB source to the ToneX One.
+- Keep the original Builty image to roll back; the procedure is in `OpenRigPOC.md` inside the fork.
+- What the controller changes counts as a change made to the pedal. If autosave is on, it writes to the pedal's flash.
+- The pedal has one USB port: with the controller connected you cannot use the app at the same time.
+
+## Documentation
+
+Start with 00; for code, start with the map and `AGENTS.md`.
+
+1. [Status: what's done and what's missing](docs/00-status.md)
+2. [Code map: what file touches what](docs/00-code-map.md)
+3. [Protocol cheatsheet](docs/09-protocol-cheatsheet.md)
+4. [MIDI in the app, and how the board replicates it](docs/08-midi-model.md)
+5. [Board architecture](docs/01-architecture.md)
+6. [OpenRig protocol, in detail](docs/02-openrig-protocol.md)
+7. [Build and flash](docs/BUILD.md)
+8. [Flashing](docs/FLASHING.md)
+9. [Hardware](docs/HARDWARE.md)
+10. [Compatibility with pedal firmware](docs/11-compatibility.md)
+11. [Attribution](docs/legal/UPSTREAM_ATTRIBUTION.md)
+12. [Third-party licenses](docs/legal/THIRD_PARTY_LICENSES.md)
+13. [License compliance](docs/legal/LICENSE_COMPLIANCE.md)
+
+For any AI or person starting: [AGENTS.md](AGENTS.md) (and `.cursorrules`, which point to the same thing).
+
+## Repository base
+
+- Changes and versions: [CHANGELOG.md](CHANGELOG.md)
+- Legal: [docs/legal/UPSTREAM_ATTRIBUTION.md](docs/legal/UPSTREAM_ATTRIBUTION.md), [docs/legal/THIRD_PARTY_LICENSES.md](docs/legal/THIRD_PARTY_LICENSES.md), [docs/legal/LICENSE_COMPLIANCE.md](docs/legal/LICENSE_COMPLIANCE.md)
+- Attribution: [NOTICE](NOTICE)
+

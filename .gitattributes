@@ -1,0 +1,11 @@
+# Sin renormalización de finales de línea: todo el historial está en CRLF y
+# core.autocrlf no se usa. `* -text` congela el comportamiento actual y evita
+# commits de ruido (verificado con `git ls-files --eol`: i/crlf w/crlf).
+* -text
+
+# Por si entran binarios algún día: nunca convertirlos.
+*.png binary
+*.jpg binary
+*.bin binary
+*.ico binary
+*.elf binary

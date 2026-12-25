@@ -1,0 +1,96 @@
+OpenEX | RIG
+Copyright 2026 gosen9510
+
+Este repositorio (documentación y herramientas) y el firmware de la placa, que vive en un clon
+aparte (`firmware/`, rama `openrig-local`), se publican bajo la Licencia Apache 2.0 (ver LICENSE).
+
+Lo heredado de terceros conserva su licencia y sus avisos. No hay afiliación ni respaldo de
+ninguno de ellos. El detalle — atribución, licencias de terceros y checklist de
+cumplimiento — está en `docs/legal/` (en inglés).
+
+1. TonexOneController
+   Copyright (C) 2024 Greg Smith (Builty) — Apache License 2.0
+   https://github.com/Builty/TonexOneController
+   Base del firmware de la placa: placa, pantalla, táctil, host USB, Bluetooth y MIDI.
+   Los ficheros heredados conservan su cabecera de licencia.
+
+2. TonexOneController-OpenRig
+   Copyright (C) 2026 buzzyc — Apache License 2.0
+   https://github.com/buzzyc/TonexOneController-OpenRig
+   Fork del que parte `firmware/`: la ruta OpenRig y la primera sesión de editor.
+
+3. OpenRig
+   Copyright (c) 2026 askit.fun — MIT License
+   https://github.com/askitcommv-bit/openrig-tonex-one
+   El firmware del pedal y su app. Este proyecto no los modifica ni los redistribuye. Sí usa, con
+   el aviso MIT conservado en cada fichero:
+   - el catálogo de efectos de `openrig_catalog.c`, generado de
+     `tonex-one/nam-a2/docs/sysex-catalog.json` (etiqueta v1.5.20);
+   - la tabla de presets de estudio de `openrig_fx_presets.c`, tomada de
+     `tonex-one/software/app/src/fx_favorites.rs` (etiqueta v1.5.20);
+   - los identificadores de comando, los desplazamientos de los volcados y el modelo de acciones
+     MIDI, documentados en `docs/` a partir de ese repositorio.
+
+   MIT License
+
+   Copyright (c) 2026 askit.fun
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+4. tonex-rig
+   Copyright (c) 2026 highway11 — MIT License
+   https://github.com/highway11/tonex-rig
+   La rama `openrig-min` incluye código suyo: `components/rig`, el codec y los datos de preset de
+   `components/openrig_link`, `main/store.c`, `main/store.h`, `main/library/`, `main/net.c`, `main/net.h`, el modo canciones (`components/board`, la sesión y el USB de
+   `components/openrig_link`, `main/songs*`, `main/stage.*`, `main/foot.*`, `main/pedalfw.*`,
+   `main/ui_pages.c`, `main/ui_parts.h`, `main/note_glyphs.c`, `main/crash.h`, `main/web/`) y el test del codec.
+
+   MIT License
+
+   Copyright (c) 2026 highway11
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+5. Dependencias (no están en este repositorio; se resuelven al compilar)
+   ESP-IDF y Bluedroid — Apache License 2.0 — https://github.com/espressif/esp-idf
+   LVGL — MIT License — https://github.com/lvgl/lvgl (con la tipografía Montserrat, SIL Open Font
+   License 1.1)
+
+6. Imágenes de amplificadores
+   `firmware/skins_png/` y `firmware/source/skin_images/` son propiedad de IK Multimedia, según
+   el README del proyecto original. No están cubiertas por la licencia de este proyecto.
+
+Marcas: TONEX es una marca registrada de IK Multimedia Production Srl. Waveshare, M-VAVE y los
+demás nombres citados pertenecen a sus respectivos dueños.

@@ -1,0 +1,61 @@
+OpenEX | RIG (firmware)
+Copyright [2026] [gosen9510]
+
+Este fork se publica bajo la Licencia Apache 2.0 (ver LICENSE). Lo heredado conserva su licencia
+y sus avisos. No hay afiliación ni respaldo de ninguno de los proyectos de los que procede.
+
+1. TonexOneController
+   Copyright (C) 2024 Greg Smith (Builty) — Apache License 2.0
+   https://github.com/Builty/TonexOneController
+   Base de este firmware: placa, pantalla, táctil, host USB, Bluetooth y MIDI.
+
+2. TonexOneController-OpenRig
+   Copyright (C) 2026 buzzyc — Apache License 2.0
+   https://github.com/buzzyc/TonexOneController-OpenRig
+   Fork del que parte este repositorio (rama openrig).
+
+3. OpenRig
+   Copyright (c) 2026 askit.fun — MIT License
+   https://github.com/askitcommv-bit/openrig-tonex-one
+   El firmware del pedal y su app. No se modifican ni se redistribuyen aquí. Sí se usan, con el
+   aviso MIT conservado en cada fichero:
+   - el catálogo de efectos de source/main/openrig_catalog.c (de
+     tonex-one/nam-a2/docs/sysex-catalog.json, etiqueta v1.5.20);
+   - la tabla de presets de estudio de source/main/openrig_fx_presets.c (de
+     tonex-one/software/app/src/fx_favorites.rs, etiqueta v1.5.20);
+   - los identificadores de comando, los desplazamientos de los volcados y el modelo de acciones
+     MIDI (constantes de source/main/openrig_protocol.h y source/main/openrig_router.c).
+
+   MIT License
+
+   Copyright (c) 2026 askit.fun
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+4. Dependencias (se resuelven al compilar; no están en este repositorio)
+   ESP-IDF y Bluedroid — Apache License 2.0 — https://github.com/espressif/esp-idf
+   LVGL — MIT License — https://github.com/lvgl/lvgl (con la tipografía Montserrat, SIL Open Font
+   License 1.1)
+
+5. Imágenes y logotipos
+   Los logotipos OpenEX (firmware/source/main/shared/assets/openex_*.png) son propiedad de gosen9510.
+   Se incluyen bajo la licencia de este proyecto (Apache 2.0).
+
+Marcas: TONEX es una marca registrada de IK Multimedia Production Srl. Waveshare, M-VAVE y los
+demás nombres citados pertenecen a sus respectivos dueños.

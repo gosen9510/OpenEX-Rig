@@ -1,0 +1,32 @@
+# EditorConfig — OpenEX | RIG
+# Convención del repositorio: UTF-8 sin BOM, CRLF (verificado con `git ls-files --eol`).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# Los espacios finales pueden ser saltos de línea intencionados en Markdown.
+trim_trailing_whitespace = false
+
+[*.{c,h}]
+indent_style = space
+indent_size = 4
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.{ps1,bat,cmd}]
+end_of_line = crlf
+
+[*.{json,csv}]
+indent_style = space
+indent_size = 2

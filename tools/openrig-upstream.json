@@ -1,0 +1,7 @@
+{
+  "repo": "references/openrig-tonex-one",
+  "tag": "v1.5.20",
+  "app": "v1.5.20",
+  "pedal_fw": "1.3.83",
+  "nota": "Etiqueta de OpenRig contra la que se comprueba el codigo de la placa. El clon de references/ sigue la rama main y puede ir por delante: lo que manda es esta etiqueta."
+}

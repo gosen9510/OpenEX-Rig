@@ -1,0 +1,13 @@
+# La RAM interna decide si se detecta el pedal: los datos estáticos grandes del modo canciones van a
+# la PSRAM, para no quitarle sitio al modo controlador.
+[mapping:songs_main]
+archive: libmain.a
+entries:
+    stage (extram_bss)
+    ui_pages (extram_bss)
+    openrig_ui (extram_bss)
+
+[mapping:songs_link]
+archive: libopenrig_link.a
+entries:
+    orl_session (extram_bss)
