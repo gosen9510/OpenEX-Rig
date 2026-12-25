@@ -47,12 +47,12 @@ The board **does not forward raw MIDI**: it translates each message into an acti
 |---|---|---|
 | `docs/` | Architecture, protocol, function matrix, inventory of pending work, limits, roadmap and decisions | this repository |
 | `tools/` | Maintenance scripts: build, tests, catalog and compatibility check | this repository |
-| `firmware/` | Board controller code: snapshot of the fork | not versionaged; board work ready for porting to `openrig-local` branch |
+| `firmware/` | Board controller code: fork snapshot adapted for OpenRig path | this repository |
 | `references/` | Read-only: OpenRig (pedal firmware and app) and `tonex-rig` (another implementation) | not versionaged |
 | `rig/` | Another clone of `tonex-rig`, duplicate of the one in `references/` | not versionaged |
 | `builds/` | Third-party binaries already downloaded (esptool and test `.bin`) | not versionaged |
 
-The board firmware code is not in this repository. `firmware/` is a snapshot copy from the fork (`origin` = fork, `upstream` = Builty); the board's own work is ready to live in the `openrig-local` branch. To clone everything fresh: `powershell -ExecutionPolicy Bypass -File tools\sync-references.ps1`.
+The board firmware code is **in** this repository under `firmware/`. `references/` and `rig/` are read-only upstream clones and are not versionaged (see `.gitignore`). To clone everything fresh: `powershell -ExecutionPolicy Bypass -File tools\sync-references.ps1`.
 
 ## Build and flash
 
