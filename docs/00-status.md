@@ -136,7 +136,12 @@ Summary. The full inventory is in [10-app-features.md](10-app-features.md).
 ## How to test
 
 - Build: `tools\build-fork-fast.bat` (35 s, incremental). The `.bin` is output to `C:\t\p43\TonexController.bin`.
-- Host tests (no hardware): `openrig_protocol_test` y `openrig_session_test`, compiled with `python -m ziglang cc`.
+- Host tests (no hardware), run from `firmware\source\main`:
+  ```
+  python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_protocol_test.exe ..\..\tests\openrig_protocol_test.c openex\openrig_protocol.c openex\openrig_catalog.c openex\openrig_caps.c -I.
+  python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_session_test.exe ..\..\tests\openrig_session_test.c openex\openrig_protocol.c openex\openrig_session.c openex\openrig_caps.c -I.
+  python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_press_test.exe ..\..\tests\openrig_press_test.c openex\openrig_press.c -I.
+  ```
 - On board: flash only the app at `0x10000` (bootloader and partition table already on board). See end of README.
 - **Nothing new is tested on board**: the path with the Chocolate and the pedal is only visible with the hardware.
 

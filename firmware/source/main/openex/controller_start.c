@@ -197,21 +197,13 @@ void controller_start(bool upside_down)
     ESP_LOGI(TAG, "Init Control");
     control_init();
 
-    ESP_LOGI(TAG, "Init Platform");
-    platform_init(ic2_bus_handle_1, I2CMutex_1, &disp_drv);
-
-    ESP_LOGI(TAG, "Init Display");
-    display_init(ic2_bus_handle_1, I2CMutex_1, &disp_drv);
-
-    ESP_LOGI(TAG, "Init footswitches");
-    if (EXTERNAL_IO_EXPANDER_BUS == I2C_MASTER_NUM_1)
-    {
-        footswitches_init(ic2_bus_handle_1, EXTERNAL_IO_EXPANDER_MUTEX);
-    }
-    else
-    {
-        footswitches_init(ic2_bus_handle_2, EXTERNAL_IO_EXPANDER_MUTEX);
-    }
+    ESP_LOGI(TAG, "Init USB (free heap %u KB, largest DMA block %u KB)",
+             (unsigned)(esp_get_free_heap_size() / 1024U),
+             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024U));
+    init_usb_comms();
+    ESP_LOGI(TAG, "USB started (free heap %u KB, largest DMA block %u KB)",
+             (unsigned)(esp_get_free_heap_size() / 1024U),
+             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024U));
 
     if (control_get_config_item_int(CONFIG_ITEM_BT_MODE) != BT_MODE_DISABLED)
     {
@@ -233,13 +225,21 @@ void controller_start(bool upside_down)
         ESP_LOGI(TAG, "Serial MIDI disabled");
     }
 
-    ESP_LOGI(TAG, "Init USB (free heap %u KB, largest DMA block %u KB)",
-             (unsigned)(esp_get_free_heap_size() / 1024U),
-             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024U));
-    init_usb_comms();
-    ESP_LOGI(TAG, "USB started (free heap %u KB, largest DMA block %u KB)",
-             (unsigned)(esp_get_free_heap_size() / 1024U),
-             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024U));
+    ESP_LOGI(TAG, "Init Platform");
+    platform_init(ic2_bus_handle_1, I2CMutex_1, &disp_drv);
+
+    ESP_LOGI(TAG, "Init Display");
+    display_init(ic2_bus_handle_1, I2CMutex_1, &disp_drv);
+
+    ESP_LOGI(TAG, "Init footswitches");
+    if (EXTERNAL_IO_EXPANDER_BUS == I2C_MASTER_NUM_1)
+    {
+        footswitches_init(ic2_bus_handle_1, EXTERNAL_IO_EXPANDER_MUTEX);
+    }
+    else
+    {
+        footswitches_init(ic2_bus_handle_2, EXTERNAL_IO_EXPANDER_MUTEX);
+    }
 
     if (xTaskCreate(library_task, "library", 6 * 1024, NULL, 2, NULL) != pdPASS)
     {

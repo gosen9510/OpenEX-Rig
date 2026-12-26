@@ -25,9 +25,9 @@ tools\check.ps1
 
 # Host tests alone
 cd firmware\source\main
-python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_protocol_test.exe ..\..\..\tests\openrig_protocol_test.c openrig_protocol.c openrig_catalog.c -I.
-python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_session_test.exe ..\..\..\tests\openrig_session_test.c openrig_protocol.c openrig_session.c -I.
-python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_press_test.exe ..\..\..\tests\openrig_press_test.c openrig_press.c -I.
+python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_protocol_test.exe ..\..\tests\openrig_protocol_test.c openex\openrig_protocol.c openex\openrig_catalog.c openex\openrig_caps.c -I.
+python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_session_test.exe ..\..\tests\openrig_session_test.c openex\openrig_protocol.c openex\openrig_session.c openex\openrig_caps.c -I.
+python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_press_test.exe ..\..\tests\openrig_press_test.c openex\openrig_press.c -I.
 ```
 
 **Wait for the build to finish by process** (do not use `sleep`). Check the log end: `Project build complete` or `FAILED`. Flash app only (bootloader and partition table are already on the board): see `README.md`.
