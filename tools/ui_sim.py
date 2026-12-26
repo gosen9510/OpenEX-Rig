@@ -9,6 +9,7 @@ lv = root / 'firmware/source/components/lvgl__lvgl'
 out = pathlib.Path(tempfile.gettempdir()) / 'ui_sim'
 build = pathlib.Path(r'C:\t\ui_sim'); build.mkdir(parents=True, exist_ok=True); out.mkdir(exist_ok=True)
 flags = ['-std=gnu11', '-w', '-O1', '-I', str(sim / 'stubs'), '-I', str(src / 'openex'), '-I', str(src),
+         '-I', str(src / 'components' / 'board' / 'include'),
          '-I', str(src / 'shared'), '-I', str(lv), '-DLV_CONF_SKIP', '-DLV_CONF_KCONFIG_EXTERNAL_INCLUDE="sdkconfig.h"',
          '-DLV_LVGL_H_INCLUDE_SIMPLE']
 cc = [sys.executable, '-m', 'ziglang', 'cc']
@@ -21,6 +22,10 @@ with ThreadPoolExecutor(8) as pool:
     objs = list(pool.map(obj, sorted((lv / 'src').rglob('*.c'))))
 own = ['openrig_catalog', 'openrig_caps', 'openrig_units', 'openrig_controls', 'openrig_icons', 'openrig_press', 'openrig_protocol']
 objs += [obj(src / 'openex' / (n + '.c'), True) for n in own]
+shared_own = ['openrig_select', 'openrig_mode', 'openrig_logos']
+objs += [obj(src / 'shared' / (n + '.c'), True) for n in shared_own]
+stub_own = ['board']
+objs += [obj(sim / 'stubs' / (n + '.c'), True) for n in stub_own]
 objs.append(obj(sim / 'sim_main.c', True))
 exe = build / 'ui_sim.exe'
 (build / 'objs.rsp').write_text('\n'.join(o.as_posix() for o in objs))
