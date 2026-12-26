@@ -46,7 +46,7 @@ function Test-IsRepo {
 $references = @(
     @{ Name = 'references/openrig-tonex-one'; Url = 'https://github.com/askitcommv-bit/openrig-tonex-one.git'; Branch = 'main' },
     @{ Name = 'references/tonex-rig';         Url = 'https://github.com/highway11/tonex-rig.git';                  Branch = 'main' },
-    @{ Name = 'references/buzzy';              Url = 'https://github.com/buzzyc/TonexOneController-OpenRig.git'; Branch = 'main' }
+    @{ Name = 'references/buzzyc';              Url = 'https://github.com/buzzyc/TonexOneController-OpenRig.git'; Branch = 'openrig' }
 )
 
 foreach ($reference in $references) {
