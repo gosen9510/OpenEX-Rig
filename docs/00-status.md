@@ -143,7 +143,7 @@ Summary. The full inventory is in [10-app-features.md](10-app-features.md).
   python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_press_test.exe ..\..\tests\openrig_press_test.c openex\openrig_press.c -I.
   ```
 - On board: flash only the app at `0x10000` (bootloader and partition table already on board). See end of README.
-- **Nothing new is tested on board**: the path with the Chocolate and the pedal is only visible with the hardware.
+- **Tested on board (v0.8.0)**: pedal connection, Chocolate connection and MIDI learn. Rig (Songs) mode needs more testing.
 
 ## Boot memory
 

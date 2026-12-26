@@ -11,9 +11,9 @@ keeps Builty's board support, display, touch, footswitch, USB host and build
 infrastructure. The IK ToneX protocol layer is replaced with a dedicated OpenRig
 controller-role client.
 
-> **Status: early testing (v0.1.0).** Tested on one Polar Max V1 with a ToneX One
-> running OpenRig 1.3.60. Keep the stock Builty image available for
-> [rollback](#rollback-to-stock-builty).
+> **Status: v0.8.0.** Pedal connection, M-VAVE Chocolate connection and MIDI learn
+> are tested on the board. Rig (Songs) mode needs more testing. Keep the stock Builty
+> image available for [rollback](#rollback-to-stock-builty).
 
 <p align="center">
   <img src="docs/openrig/screenshots/01-stage.png" width="720" alt="Stage view">

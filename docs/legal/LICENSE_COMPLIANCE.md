@@ -11,7 +11,7 @@ redistributed. Verified in this working copy on 2026-12-22.
 | Part | License | File |
 |---|---|---|
 | Root repository (docs, tools) | Apache-2.0 | `LICENSE` |
-| Firmware (`firmware/`, branch `openrig-local`) | Apache-2.0 (inherited from upstream, kept) | `firmware/LICENSE` |
+| Firmware (`firmware/`) | Apache-2.0 (inherited from upstream, kept) | `firmware/LICENSE` |
 | Data derived from OpenRig | MIT (source license); notice retained in-file | see below |
 
 No GPL, LGPL or AGPL component was found in the build dependency set
@@ -43,7 +43,7 @@ themselves are not claimed under MIT, but the derivation is documented in
 | Artifact | May be published? | Condition |
 |---|---|---|
 | Root repository (this repo: docs + tools) | Yes | Under Apache-2.0 with `NOTICE`. Contains no third-party binaries |
-| `firmware/` source (branch `openrig-local`) | **Blocked** | Contains IK Multimedia skin images in `skins_png/` and `source/skin_images/` (property of IK Multimedia per `README-Builty.md`). Do not publish until they are removed from the published tree or cleared |
+| `firmware/` source | Yes | Contains no IK Multimedia skin images: `skins_png/` and `source/skin_images/` are absent from the tree and from git history (checked 2026-12-26). Do not add them |
 | Prebuilt `.bin` images (`builds/`, fork `Releases/`) | No | Third-party binaries; Builty images embed the IK artwork |
 | OpenRig pedal firmware / IK stock pedal firmware | Never | This project does not modify or redistribute pedal firmware |
 | `references/`, `rig/`, `builds/` | Never | Local research clones and downloaded binaries, gitignored in the root repo |
@@ -57,12 +57,8 @@ nominatively, to describe compatibility. No affiliation or endorsement is claime
 
 ## Open questions for human review
 
-1. **IK skin images** — the single blocker for publishing the firmware repo. Options:
-   strip `skins_png/` and `source/skin_images/` from the published tree (the
-   `CONFIG_TONEX_CONTROLLER_SKINS_*` options would need review), keep the repo private,
-   or obtain permission. Decision belongs to the copyright holder.
-2. **Copyright holder identity** — `LICENSE`/`NOTICE` name the handle `gosen9510`. Decide
-   the exact holder wording (handle, real name, or entity).
+1. **IK skin images** — resolved: not present in the tree or in git history.
+2. **Copyright holder identity** — resolved: `gosen9510`.
 3. **Security contact** — confirm the email before it is published in `SECURITY.md`.
 4. **Per-file change notices** — decide whether inherited modified files get "modified by"
    notes, or whether `NOTICE` + git history suffices.

@@ -1,8 +1,8 @@
 OpenEX | RIG
 Copyright 2026 gosen9510
 
-Este repositorio (documentación y herramientas) y el firmware de la placa, que vive en un clon
-aparte (`firmware/`, rama `openrig-local`), se publican bajo la Licencia Apache 2.0 (ver LICENSE).
+Este repositorio (documentación y herramientas) y el firmware de la placa (`firmware/`)
+se publican bajo la Licencia Apache 2.0 (ver LICENSE).
 
 Lo heredado de terceros conserva su licencia y sus avisos. No hay afiliación ni respaldo de
 ninguno de ellos. El detalle — atribución, licencias de terceros y checklist de

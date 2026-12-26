@@ -15,20 +15,19 @@ First release: `v0.8.0`. Format based on
 
 ## [v0.8.0] - 2026-12-25
 
+Tested on the board: pedal connection, M-VAVE Chocolate connection and MIDI learn.
+Rig (Songs) mode needs more testing. "Not tested on board" below applies to the other items.
+
 ### Added
 
 - Mode choice screen (boot): OpenEX | RIG logo on top, the tagline `Controller for OpenRig FW on TONEX ONE`,
   two cards (OpenEX and Tonex Rig, each with a short description and `TAP TO OPEN`), a countdown and
   `by gosen9510`. Logos keep their transparency (RGB565 + alpha) via `firmware/source/main/shared/openrig_logos.py`
   (not tested on board).
-- Legal foundation: `LICENSE` (Apache-2.0), `NOTICE`, `AUTHORS.md`, and `docs/legal/`
+- Legal foundation: `LICENSE` (Apache-2.0), `NOTICE` and `docs/legal/`
   (upstream attribution, third-party licenses, compliance checklist).
-- Community files: `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`
-  (bug report, feature request), `.github/PULL_REQUEST_TEMPLATE.md`.
 - Repository hygiene: `.editorconfig`, `.gitattributes`.
-- Documentation set: `docs/PROJECT_OVERVIEW.md`, `docs/ARCHITECTURE.md`,
-  `docs/HARDWARE.md`, `docs/BUILD.md`, `docs/FLASHING.md`, `docs/PERFORMANCE.md`,
-  `docs/UI_UX_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/DEVELOPMENT_LOG.md`.
+- Documentation set: `docs/HARDWARE.md`, `docs/BUILD.md`, `docs/FLASHING.md`.
 
 ### Fixed (firmware, not tested on board)
 

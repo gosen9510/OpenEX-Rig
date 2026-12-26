@@ -8,14 +8,14 @@ Touch controller for the **IK ToneX One with OpenRig firmware**. The board runs 
 The board also talks to a Bluetooth MIDI controller (an M-VAVE Chocolate, for example) using its own map.
 
 ```
-M-VAVE Chocolate (BLE-MIDI) â†’ board (own map, NVS) â†’ SysEx over USB â†’ ToneX
+M-VAVE Chocolate (BLE-MIDI) → board (own map, NVS) → SysEx over USB → ToneX
 ```
 
 The board **does not forward raw MIDI**: it translates each message into an action and sends it as SysEx. The pedal's `0x36` table is for a controller plugged into it, not for Bluetooth.
 
 | What | Details |
 |---|---|
-| Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800Ã—480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
+| Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800×480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
 | Pedal | ToneX One with OpenRig firmware 1.3.83, which exposes editor SysEx and MIDI over USB |
 | Base | Fork of [`buzzyc/TonexOneController-OpenRig`](https://github.com/buzzyc/TonexOneController-OpenRig), which builds on [`Builty/TonexOneController`](https://github.com/Builty/TonexOneController). Also borrows code from [`tonex-rig`](https://github.com/highway11/tonex-rig) (rig component, preset codec, store, example library). |
 | Status | [docs/00-status.md](docs/00-status.md) |
@@ -53,7 +53,7 @@ All [43 captures](docs/images/) come from the PC simulator, with made-up pedal a
 |---|---|
 | Editor session over USB (`HELLO` role 1, `PING`) | Done |
 | Presets: view, rename, save, copy, clear and swap two slots; unsaved in red | Done |
-| Blocks: type (family â†’ model), 4 parameters, on/off, order, lanes and split | Done |
+| Blocks: type (family → model), 4 parameters, on/off, order, lanes and split | Done |
 | Extended settings per block: EQ with faders, draggable nodes and real curve; 4-Tap with timeline; Dynamic EQ; cuts; NAM calibration; tone | Done |
 | Tuner, 3-loop looper and tempo (BPM manual, tap, division per block) | Done |
 | Undo / redo (6 snapshots), A/B compare and draft that survives reboot | Done |
@@ -70,8 +70,9 @@ All [43 captures](docs/images/) come from the PC simulator, with made-up pedal a
 
 ## Test status
 
-- `tools\check.ps1` green (last verified): board firmware build, three host testsâ€”protocol, session, pressâ€”and compatibility check against OpenRig tag v1.5.20, pedal firmware 1.3.83.
-- **New features not tested on the board.** The path with the pedal and Bluetooth controller only shows with hardware. Pending board items are in [docs/00-status.md](docs/00-status.md).
+- `tools\check.ps1` green (last verified): board firmware build, three host tests—protocol, session, press—and compatibility check against OpenRig tag v1.5.20, pedal firmware 1.3.83.
+- **Tested on the board (v0.8.0):** pedal connection over USB, M-VAVE Chocolate connection over Bluetooth, and MIDI learn.
+- **Rig (Songs) mode needs more testing.** Other features are not all verified on the board. Pending items are in [docs/00-status.md](docs/00-status.md).
 
 ## Structure
 
@@ -88,7 +89,7 @@ The board firmware code is **in** this repository under `firmware/`. The `.gitig
 Requirements: [ESP-IDF v6.0.2](https://docs.espressif.com/projects/esp-idf/en/v6.0.2/esp32s3/get-started/index.html), Python 3 and Git. On Windows, a short build folder is recommended, because long paths break the command line.
 
 ```powershell
-# incremental build (â‰ˆ35 s). Binary goes to C:\t\p43\TonexController.bin
+# incremental build (≈35 s). Binary goes to C:\t\p43\TonexController.bin
 tools\build-fork-fast.bat
 
 # build + three host tests + compatibility, one command
@@ -129,7 +130,7 @@ This project would not exist without the work of others:
 
 | Who | What | License |
 |---|---|---|
-| [askit.fun](https://askit.fun) â€” [`askitcommv-bit/openrig-tonex-one`](https://github.com/askitcommv-bit/openrig-tonex-one) | **OpenRig**: pedal firmware and app. Source of the SysEx protocol, effects catalog, studio presets and MIDI model (Bluetooth maps live in the app) | MIT |
+| [askit.fun](https://askit.fun) — [`askitcommv-bit/openrig-tonex-one`](https://github.com/askitcommv-bit/openrig-tonex-one) | **OpenRig**: pedal firmware and app. Source of the SysEx protocol, effects catalog, studio presets and MIDI model (Bluetooth maps live in the app) | MIT |
 | [Builty](https://github.com/Builty/TonexOneController) (Greg Smith) | **TonexOneController** original: base of the controller, Bluetooth and MIDI | Apache-2.0 |
 | [buzzyc](https://github.com/buzzyc/TonexOneController-OpenRig) | Fork with the OpenRig path, from which `firmware/` starts | Apache-2.0 |
 | [highway11](https://github.com/highway11/tonex-rig) | `tonex-rig`, another reference implementation; read-only | MIT |

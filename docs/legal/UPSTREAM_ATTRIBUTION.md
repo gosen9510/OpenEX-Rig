@@ -11,7 +11,7 @@ the license inventory is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 | Path | Git | Published? |
 |---|---|---|
 | Root (`docs/`, `tools/`) | Own repo, branch `main`, remote `gosen9510/OpenEX-RIG` | Intended for public GitHub release |
-| `firmware/` | Clone of the fork, branch `openrig-local` (`origin` = fork, `upstream` = Builty) | Not published yet; blocked by the image issue below |
+| `firmware/` | Fork snapshot, tracked in the root repo | Published with the root repo |
 | `references/`, `rig/`, `builds/` | Local-only clones and downloaded binaries, gitignored in the root repo | Never to be published |
 
 ## Attribution chain
@@ -71,8 +71,7 @@ the pinned tag by `tools/check_compat.py`.
 
 - [ ] `buzzyc` is known only by handle and the in-file copyright headers; the fork has no
       separate licensing statement. It stays Apache-2.0 as the inherited license.
-- [ ] `gosen9510` is a handle; the real name / legal copyright holder for `LICENSE` and
-      `NOTICE` is not recorded in the repository.
-- [ ] IK Multimedia amplifier skin images (`firmware/skins_png/`,
-      `firmware/source/skin_images/`) are excluded from this project's license and block
-      publishing the firmware repository — see [LICENSE_COMPLIANCE.md](LICENSE_COMPLIANCE.md).
+- [x] Copyright holder for `LICENSE` and `NOTICE`: `gosen9510`.
+- [x] IK Multimedia amplifier skin images (`firmware/skins_png/`,
+      `firmware/source/skin_images/`) are not in the tree or in git history
+      (checked 2026-12-26).

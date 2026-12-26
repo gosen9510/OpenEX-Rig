@@ -45,7 +45,7 @@ python -m ziglang cc -std=c11 -Wall -Wextra -o C:\t\openrig_press_test.exe ..\..
 - **Firmware versions matter**: the board runs with OpenRig firmware 1.3.83. Protocol details are in `tools/openrig-upstream.json` (pinned tag). See `docs/11-compatibility.md`.
 - Dump `0x73` has 324 fixed bytes and, from there, each block's own settings. Documented in `docs/09-protocol-cheatsheet.md` and in the code.
 - Faders in a row are rebuilt when opening the panel: do not call `openrig_ui_midi_rows()` while dragging one.
-- **All new MIDI and Bluetooth code is untested on the board**: state that when closing the task.
+- **Tested on the board (v0.8.0): pedal connection, Chocolate connection and MIDI learn.** Rig (Songs) mode needs more testing. Treat any new MIDI or Bluetooth change as untested, and state that when closing the task.
 - `components/` contains local copies of `espressif__usb`, `espressif__usb_host_cdc_acm` and `lvgl__lvgl`. They are vendorized here so cloning and building does not require downloading them from the registry. Changes to their code are not propagated upstream.
 
 ## Documentation
