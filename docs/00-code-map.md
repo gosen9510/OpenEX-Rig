@@ -26,9 +26,16 @@ Everything is under `firmware/source/main/` except tests, which are in `firmware
 | `shared/metrics.h/.c` | — | Free memory (internal, DMA, PSRAM) in the log every 10 s, in both modes |
 | `openrig_units.h/.c` | | What each knob means: real unit, stepped positions, nearest byte. Pure logic, with host test |
 | `openrig_controls.h/.c` | | Buttons, steppers, option grid and numeric keypad that drive a hidden slider |
-**UI simulator** (PC, no hardware): `python tools\ui_sim.py` builds the real `openrig_ui.c` with stubs
-(`firmware/tests/ui_sim/`) and saves PNG captures to `%TEMP%\ui_sim`. The pedal state is made up.
-Scenes live in `sim_scenes.h`.
+**UI simulator** (PC, no hardware): `python tools\ui_sim.py [name parts] [--out folder] [--list]` draws the
+boot selector, OpenEX and Tonex Rig with the real UI code and saves PNG captures (default `%TEMP%\ui_sim`).
+It needs one firmware build first: it takes LVGL from `managed_components` and `sdkconfig.h` from `C:\t\p43`.
+
+| File in `firmware/tests/ui_sim/` | What |
+|---|---|
+| `sim_scenes.h` | One function per capture: the touches that lead to the screen. Add new screens here |
+| `sim_main.c` | Virtual screen, touch and clock |
+| `fake_openex.c`, `fake_rig.c`, `fake_board.c` | Made-up pedal, song library and board |
+| `stubs/` | ESP-IDF and FreeRTOS headers for the PC |
 
 ## Inherited from the fork (used by the board, not OpenRig)
 

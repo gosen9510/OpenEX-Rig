@@ -99,7 +99,7 @@ Summary. The full inventory is in [10-app-features.md](10-app-features.md).
   `LV_IMG_CF_TRUE_COLOR_ALPHA`, so the background stays transparent. The dark ink is lightened for the dark screen;
   the orange symbol is kept. Regenerate with `python openrig_logos.py` from `shared/`.
 - Checked with `tools\check.ps1` (build and host tests). Preview of the logos is written to `%TEMP%`.
-  `tools\ui_sim.py` does not draw this screen, so the layout is not checked in pixels yet.
+  Layout checked in pixels with `tools\ui_sim.py` (not on the board).
 
 
 ## Songs mode: Bluetooth and memory report (not tested on board)
