@@ -1,6 +1,11 @@
-# OpenEX | RIG â€” Waveshare ESP32-S3 4.3B Board
+# OpenEX | RIG  - Waveshare ESP32-S3 4.3B Board
 
-Touch controller for the **IK ToneX One with OpenRig firmware**. The board acts as a device controller through the touchscreen and Bluetooth MIDI controllers: it edits the pedal over USB using editor SysEx and, at the same time, communicates with a Bluetooth MIDI controller (an M-VAVE Chocolate, for example) using its own map.
+Touch controller for the **IK ToneX One with OpenRig firmware**. The board runs **two systems** from one boot screen:
+
+- **OpenEX** (Controller mode) — edits the pedal over USB using editor SysEx: presets, blocks, EQ, tuner, MIDI map and more.
+- **ToneX Rig** (Songs mode) — song-based stage controller: songs, setlists, footswitch actions, tap tempo, edited from a web page.
+
+The board also talks to a Bluetooth MIDI controller (an M-VAVE Chocolate, for example) using its own map.
 
 ```
 M-VAVE Chocolate (BLE-MIDI) â†’ board (own map, NVS) â†’ SysEx over USB â†’ ToneX
@@ -12,8 +17,33 @@ The board **does not forward raw MIDI**: it translates each message into an acti
 |---|---|
 | Hardware | Waveshare ESP32-S3-Touch-LCD-4.3B (800Ã—480 touchscreen, 16 MB flash, 8 MB PSRAM), Polar Max variant (`sdkconfig.pirate43B`) |
 | Pedal | ToneX One with OpenRig firmware 1.3.83, which exposes editor SysEx and MIDI over USB |
-| Base | Fork of [`buzzyc/TonexOneController-OpenRig`](https://github.com/buzzyc/TonexOneController-OpenRig), which builds on [`Builty/TonexOneController`](https://github.com/Builty/TonexOneController) |
+| Base | Fork of [`buzzyc/TonexOneController-OpenRig`](https://github.com/buzzyc/TonexOneController-OpenRig), which builds on [`Builty/TonexOneController`](https://github.com/Builty/TonexOneController). Also borrows code from [`tonex-rig`](https://github.com/highway11/tonex-rig) (rig component, preset codec, store, example library). |
 | Status | [docs/00-status.md](docs/00-status.md) |
+
+## Two systems
+
+The board starts on a mode-choice screen and runs one of two systems. Each has its own code path and starts its own dependencies so they do not collide. The choice is remembered in NVS and boots with a 5-second countdown.
+
+| System | What it does | When you use it |
+|---|---|---|
+| **OpenEX** (Controller mode) | Edits the ToneX One pedal over USB: presets, rename/save/copy/swap, blocks, EQ with faders and curve, 4-Tap timeline, Dynamic EQ, cuts, NAM calibration, tuner, looper, tempo, undo/redo, A/B, studio presets, meters, telemetry, pedal and board MIDI maps, Bluetooth scan/connect. | When you want to shape the pedal's sound. |
+| **ToneX Rig** (Songs mode) | Song-based stage controller: songs with up to 6 parts, setlists, footswitch actions (part change, effect on/off, tap tempo), tuner, Jam mode, master EQ, edited from a web page on phone or desktop. Never writes the pedal's presets or firmware. | When you play live and need songs, setlists and instant changes. |
+
+The **web UI** (songs, sounds, setlists, footswitch mapping) is available only in Tonex Rig mode, served from the board's own WiFi hotspot. It includes a fairly complete sound editor for editing effects, amps, cabs and the chain.
+
+## Screenshots
+
+| Screen | Image |
+|---|---|
+| Mode selector (boot) | ![Mode selector](docs/images/screen-mode-selector.png) |
+| OpenEX — Stage | ![Stage](docs/images/screen-openex-stage.png) |
+| OpenEX — Presets | ![Presets](docs/images/screen-openex-presets.png) |
+| OpenEX — Blocks | ![Blocks](docs/images/screen-openex-blocks.png) |
+| OpenEX — Block editor | ![Block editor](docs/images/screen-openex-editor.png) |
+| Tonex Rig — Songs | ![Songs](docs/images/screen-rig-songs.png) |
+| Tonex Rig — Web UI sound editor | ![Web UI](docs/images/screen-rig-web-editor.png) |
+
+Coloca las capturas en `docs/images/`. Las del editor OpenEX se pueden generar con el simulador de PC (`python tools\ui_sim.py`, salida en `%TEMP%\ui_sim`). El selector de modo no está dibujado por el simulador, así que esa captura hay que sacarla en el hardware.
 
 ## What it does today
 

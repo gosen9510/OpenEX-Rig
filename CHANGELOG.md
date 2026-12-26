@@ -4,11 +4,16 @@ Notable changes to this repository (docs + tools). The firmware has its own git 
 in the `firmware/` clone (branch `openrig-local`), which is not published yet; its
 milestones are recorded below as history.
 
-No releases or tags exist yet (`git tag` is empty). Version numbers will start with the
-first release. Format based on
+First release: `v0.8.0`. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### Added
+### Changed
+### Fixed
+
+## [v0.8.0] - 2026-12-25
 
 ### Added
 
